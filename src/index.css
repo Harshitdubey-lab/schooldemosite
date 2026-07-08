@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #29321f;
+  --color-accent: #c58c70;
+  --color-beige: #d8c8ba;
+  --color-text: #292622;
+  --color-muted: #766f67;
+  --color-background: #f7f1ea;
+
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  html, body {
+    @apply bg-background text-text font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-primary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-2 rounded-full font-medium transition-all hover:opacity-90 shadow-md hover:shadow-lg active:scale-95;
+  }
+  .btn-secondary {
+    @apply bg-beige text-text px-6 py-2 rounded-full font-medium transition-all hover:opacity-90 shadow-sm hover:shadow-md active:scale-95;
+  }
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-2 rounded-full font-medium transition-all hover:bg-primary hover:text-white active:scale-95;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-beige/30 overflow-hidden;
+  }
+  .input-field {
+    @apply w-full px-4 py-2 rounded-xl border border-beige/60 bg-white/50 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent transition-all;
+  }
+}
